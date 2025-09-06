@@ -1,3 +1,45 @@
+/* Nascondi qualsiasi logo Next.js SVG su tutte le pagine */
+svg[viewBox="0 0 40 40"],
+svg[data-next-mark-loading],
+svg[aria-label*="Next.js"],
+svg[aria-label*="Vercel"],
+svg[width="40"][height="40"] {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+/* Nascondi qualsiasi SVG fisso in basso a sinistra (es. logo Next.js) */
+body > svg[width="40"][height="40"],
+body > div > svg[width="40"][height="40"],
+svg[width="40"][height="40"][viewBox="0 0 40 40"],
+svg[style*="position:fixed"],
+svg[style*="left:0"],
+svg[style*="bottom:0"],
+svg[style*="left: 0px"],
+svg[style*="bottom: 0px"] {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+/* Nascondi SVG logo Next.js in basso a sinistra */
+svg[data-next-mark-loading] {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+/* Nascondi qualsiasi badge/menu fisso in basso a sinistra (es. Next.js N, turbopack, preferences) */
+div[style*="position:fixed"][style*="left:0"][style*="bottom:0"],
+div[style*="position: fixed"][style*="left: 0px"][style*="bottom: 0px"],
+div[style*="position:fixed"][style*="left: 24px"][style*="bottom: 24px"],
+div[style*="z-index:2147483647"],
+div[aria-label*="Vercel"],
+div[aria-label*="Next.js"],
+div[data-nextjs-toast],
+#nextjs__container {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
 @import "tailwindcss";
 
 :root {

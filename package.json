@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:win": "set NEXT_PRIVATE_DEBUGGER=false && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

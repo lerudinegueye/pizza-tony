@@ -2,6 +2,20 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+// Rimuovi qualsiasi logo Next.js SVG in basso a sinistra appena viene inserito
+if (typeof window !== "undefined") {
+  const removeNextLogo = () => {
+    document.querySelectorAll('svg[viewBox="0 0 40 40"],svg[data-next-mark-loading],svg[aria-label*="Next.js"],svg[aria-label*="Vercel"],svg[width="40"][height="40"]').forEach(el => {
+      el.remove();
+    });
+  };
+  // Rimuovi subito
+  removeNextLogo();
+  // Osserva il DOM per nuovi inserimenti
+  const observer = new MutationObserver(removeNextLogo);
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

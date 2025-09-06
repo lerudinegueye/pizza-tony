@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 
 type AuthFormProps = {
@@ -7,6 +8,7 @@ type AuthFormProps = {
 };
 
 export default function AuthForm({ mode }: AuthFormProps) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,7 +39,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
     if (error) {
       setError(error.message);
     } else {
-      setSuccess("Signed in successfully!");
+      // Redirect to home page after successful login
+      setTimeout(() => {
+        router.push("/");
+      }, 1000);
     }
     setLoading(false);
   };
@@ -67,8 +72,9 @@ export default function AuthForm({ mode }: AuthFormProps) {
           className="border p-2 rounded"
           required
         />
-        {error && <div className="text-red-500">{error}</div>}
-        {success && <div className="text-green-600">{success}</div>}
+  {error && <div className="text-red-500">{error}</div>}
+  {/* Show success message only for signup */}
+  {success && mode === "signup" && <div className="text-green-600">{success}</div>}
         <button
           type="submit"
           className="bg-[#d35400] text-white py-2 rounded font-semibold hover:bg-[#e67e22] transition"
